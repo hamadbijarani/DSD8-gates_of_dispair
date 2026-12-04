@@ -128,15 +128,32 @@ Work was merged through pull requests ([#1](../../pull/1) to [#6](../../pull/6))
 M1-M6 are the specification's graded milestones. Bar end dates are merge dates from the Git history.
 
 ```mermaid
+%%{init: {
+  "theme": "default",
+  "gantt": {
+    "leftPadding": 230,
+    "rightPadding": 220,
+    "topPadding": 60,
+    "barHeight": 28,
+    "barGap": 8,
+    "fontSize": 13,
+    "sectionFontSize": 14,
+    "numberSectionStyles": 4,
+    "gridLineStartPadding": 40
+  }
+}}%%
 gantt
     title DSD-8 project schedule
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
+    tickInterval 1week
+    weekday monday
+    todayMarker off
 
     section Whole team
-    Kick-off and spec study M1          :done, t1, 2026-10-19, 2026-10-26
+    Kick-off and spec study (M1)        :done, t1, 2026-10-19, 2026-10-26
     Core integration and conformance    :done, t2, 2026-11-09, 2026-11-17
-    Website and report M6               :done, t3, 2026-11-16, 2026-11-29
+    Website and report (M6)             :done, t3, 2026-11-16, 2026-11-29
     Design review fixes R1-R11          :done, t4, 2026-11-24, 2026-11-26
     Gate-level netlist and schematics   :done, t5, 2026-11-29, 2026-12-01
 
@@ -147,7 +164,7 @@ gantt
     section B - Hamadullah
     Repository and build flow           :done, b1, 2026-10-23, 2026-10-26
     Accelerator RTL and unit TBs        :done, b2, 2026-10-26, 2026-10-29
-    Datapath modules M2                 :done, b3, 2026-10-27, 2026-11-10
+    Datapath modules (M2)               :done, b3, 2026-10-27, 2026-11-10
     Accelerator workloads               :done, b4, 2026-11-14, 2026-11-18
     CI workflows and lint               :done, b5, 2026-11-17, 2026-11-20
 
@@ -155,11 +172,11 @@ gantt
     Memory, I/O bus, control unit       :done, c1, 2026-11-02, 2026-11-12
 
     section Milestones
-    M1                                  :milestone, m1, 2026-10-26, 0d
-    M2 and M3                           :milestone, m2, 2026-11-10, 0d
-    M4                                  :milestone, m4, 2026-11-13, 0d
-    M5                                  :milestone, m5, 2026-11-17, 0d
-    M6                                  :milestone, m6, 2026-12-01, 0d
+    M1 - 26 Oct                         :milestone, m1, 2026-10-26, 0d
+    M2 and M3 - 10 Nov                  :milestone, m2, 2026-11-10, 0d
+    M4 - 13 Nov                         :milestone, m4, 2026-11-13, 0d
+    M5 - 17 Nov                         :milestone, m5, 2026-11-17, 0d
+    M6 - 1 Dec                          :milestone, m6, 2026-12-01, 0d
 ```
 
 | Milestone | Requirement | Status |
