@@ -32,6 +32,322 @@ DSD-8 is an 8-bit microprocessor built from eleven Verilog modules with frozen i
 
 Our additional hardware, a locked three-stage multiply-accumulate (MAC) accelerator, attaches to the I/O bus without changing the instruction set.
 
+### The DSD-8 Story: The Little Machine That Could Think
+
+*An adventure inside a microprocessor, from logic gates to artificial intelligence.*
+
+How can a tiny 8-bit processor without a multiplication instruction run a neural network? Follow the story of DSD-8 through eight short chapters to discover how its components work together, why we built our accelerator, and what it achieves.
+
+**Click any chapter below to unfold the story.** No background in digital system design is required.
+
+<details>
+<summary><b>Chapter 1: The impossible mission</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Imagine a microscopic city hidden inside a computer chip.
+
+There are no people, no cars, and no streets. Just thousands of tiny electronic gates communicating in the only language they understand: zeros and ones.
+
+This city is called **DSD-8**.
+
+One day, the city receives an unusual mission.
+
+Given four measurements of a mysterious Iris flower, it must figure out which of three species it belongs to.
+
+There is just one problem.
+
+DSD-8 is an incredibly simple machine. It has very little memory, works with eight bits of data at a time, and does not even have a multiplication instruction.
+
+How could something so simple accomplish a task associated with artificial intelligence?
+
+To find out, we must enter the city.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 2: A city that runs on a heartbeat</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Deep inside DSD-8, a clock begins ticking.
+
+*Tick. Tick. Tick.*
+
+Every component follows this rhythm.
+
+At the centre of the city sits the **Control Unit**, a tireless coordinator responsible for keeping everything organised.
+
+Beside it stands the **Instruction Memory**, a library containing up to 512 instructions.
+
+The **Program Counter** acts as a bookmark, keeping track of which instruction comes next.
+
+The first instruction arrives.
+
+```asm
+LDI R1, 5
+```
+
+The **Instruction Decoder**, the city's translator, examines the command.
+
+"Put the number five into register one."
+
+The Control Unit sends the necessary signals, and the number is stored.
+
+The bookmark moves forward. Another instruction arrives.
+
+```asm
+LDI R2, 5
+```
+
+The number five is stored in register two as well.
+
+The city is coming to life.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 3: The calculator and its eight drawers</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+The city's workshop contains eight small drawers named R0 through R7. These are its **Registers**.
+
+They keep important numbers within immediate reach.
+
+At the centre of the workshop stands the **Arithmetic Logic Unit (ALU)**, the city's mathematician.
+
+A new instruction arrives.
+
+```asm
+ADD R3, R1, R2
+```
+
+The ALU takes the two numbers, five and five, calculates their sum, and the result is written into drawer R3.
+
+Ten!
+
+<p align="center"><img src="doc/images/story/register_drawers.svg" alt="Eight registers, two inputs to the ALU and the result written back to R3" width="680"></p>
+
+*A simple addition taking place inside DSD-8.*
+
+The ALU also produces four indicator flags that record important information about the result: Zero (Z), Negative (N), Carry (C) and Overflow (V).
+
+These flags allow DSD-8 to make decisions later. A comparison instruction, for example, can set the Zero flag when two numbers are equal, and a conditional branch can use that flag to choose the next instruction.
+
+If two numbers are equal, follow one instruction. Otherwise, follow another.
+
+Suddenly, the city is doing more than arithmetic. It is following the logic of a program.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 4: The secret behind every instruction</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Every task in the city follows a carefully organised routine.
+
+<p align="center"><img src="doc/images/story/instruction_cycle.svg" alt="The five instruction-cycle steps: fetch, decode, execute, memory or I/O if needed, and write back if required" width="560"></p>
+
+Not every instruction requires every step. DSD-8 can also enter a separate halted state when its work is finished.
+
+Some tasks finish quickly. Others need to visit the city's warehouse, its **Data RAM**, which can store 256 bytes of information.
+
+Some must communicate with the outside world through the **I/O Bus**.
+
+Thousands of electronic signals work together, all synchronised by the ticking clock.
+
+Everything seems to be working perfectly.
+
+Until the flower classification task begins.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 5: The crisis</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Recognising the flower requires running a neural network.
+
+And neural networks demand multiplication.
+
+Lots of multiplication.
+
+The ALU looks at the problem.
+
+"I can add, subtract, compare and shift. But nobody ever taught me how to multiply directly."
+
+Of course, DSD-8 can calculate multiplication through a series of simpler instructions.
+
+For example, it could multiply three by four by adding three four times.
+
+```text
+3 + 3 + 3 + 3 = 12
+```
+
+A shift-and-add routine can do better, but even that requires many instructions when a neural network needs repeated multiplications and additions.
+
+The clock keeps ticking.
+
+The city is working hard, but progress is slow.
+
+What if, instead of forcing the ALU to do everything, we gave the city a specialist?
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 6: The mysterious locked laboratory</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Hidden behind the city's I/O network is a mysterious laboratory.
+
+Its door is locked.
+
+The processor's program sends a secret key, `0xA5`, to I/O port `0x5F`.
+
+The laboratory awakens.
+
+This is the **Neural Network Accelerator**, a specialist built specifically for mathematical operations used in artificial intelligence.
+
+The processor sends two numbers: three and four.
+
+```asm
+LDI R1, 0xA5
+OUT 0x5F, R1     ; Unlock the accelerator
+LDI R1, 1
+OUT 0x52, R1     ; Clear the accumulator
+LDI R1, 3
+OUT 0x50, R1     ; Send the first number
+LDI R1, 4
+OUT 0x51, R1     ; Send the second number and start a MAC
+IN  R3, 0x53     ; Read the low byte of the result
+```
+
+The accelerator multiplies them and accumulates the result.
+
+Twelve!
+
+But its real power lies in performing sequences of multiplications and additions efficiently, skipping unnecessary multiplication work involving zeros and using lookup tables for activation functions.
+
+When a requested result is not ready, the I/O handshake tells the processor to wait. When the answer is ready, the processor collects it.
+
+<p align="center"><img src="doc/images/story/accelerator_lab.svg" alt="The DSD-8 CPU sends operands to its neural-network accelerator and reads results through the I/O bus" width="680"></p>
+
+*The specialist accelerator communicates with the original processor through its existing I/O bus.*
+
+The original city has not been rebuilt. Its language has not changed.
+
+It has simply gained a powerful new specialist.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 7: The final test</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+The flower classification begins again.
+
+Numbers travel between registers, memory and the accelerator. Multiplications are performed. Results are accumulated. Activation functions are applied.
+
+Finally, the program selects its predicted flower species.
+
+But how much difference did the new laboratory actually make?
+
+<p align="center"><img src="doc/images/story/iris_benchmark.svg" alt="Iris mean cycles: 24,427 baseline and 1,078 accelerated, 22.7 times speedup; MNIST CNN speedup 14.3 times; Iris accuracy 95.65 percent" width="680"></p>
+
+The accelerated program finishes in about 4.4% of the original number of clock cycles.
+
+The project also reports **14.3x speedup** on its small MNIST CNN demo and **95.65% Iris test accuracy** (22 out of 23 test samples).
+
+These are real simulation results from our project, measured against DSD-8 running its own software shift-and-add baseline, not against a GPU or desktop CPU. The network was trained separately; DSD-8 performs inference.
+
+The little machine that did not even have a multiplication instruction can now execute neural-network inference remarkably more efficiently.
+
+See the [full benchmark results](#16-software-toolchain-and-demos) for the different software and hardware variants.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 8: The beauty of simplicity</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Zoom out from the city.
+
+The laboratory disappears. The drawers disappear. The library disappears.
+
+All that remains is a network of wires, registers, flip-flops and logic gates.
+
+None of those gates understands mathematics. None understands flowers. None understands artificial intelligence.
+
+Each performs an incredibly simple operation.
+
+Yet, when thousands of them are arranged in just the right way, something extraordinary emerges.
+
+A programmable machine capable of calculation, memory, decision-making and even neural-network inference.
+
+<p align="center"><img src="doc/images/gds_chip.png" alt="DSD-8 chip layout in the SkyWater 130 nm technology" width="600"></p>
+
+*From individual logic gates to a complete chip layout: the project's SkyWater 130 nm ASIC layout.*
+
+**That is the beauty of digital system design.**
+
+**That is DSD-8.**
+
+</td>
+</tr>
+</table>
+
+</details>
+
 ### DSD-8 in simple words
 
 A processor is a machine that reads a list of very small commands, one at a time, and carries each one out. DSD-8 does this with three kinds of storage and one calculator:
@@ -45,11 +361,11 @@ Every command goes through the same few steps, each taking one tick of the clock
 
 The outside world (switches, buttons, LEDs, a 7-segment display, a serial port) is reached through 256 numbered **ports** with two commands, `IN` and `OUT`. A device that needs more time simply answers "not ready yet", and the processor waits.
 
-**Our novelty.** An int8 neural-network accelerator added to DSD-8 as an I/O peripheral. It has a pipelined multiply-accumulate unit with zero-skipping and a lookup-table activation, all attached through the existing `io_ready` handshake. The ISA, core and conformance tests remain the same, and we measure the speedup against a software shift-and-add baseline. (see Figure 1)
+**Our novelty.** An int8 neural-network accelerator added to DSD-8 as an I/O peripheral. It has a pipelined multiply-accumulate unit with zero-skipping and a lookup-table activation, all attached through the existing `io_ready` handshake. The ISA, core and conformance tests remain the same, and we measure the speedup against a software shift-and-add baseline.
 
 <p align="center"><img src="doc/images/cpu_animation.gif" alt="Clock-by-clock animation of DSD-8 running a program" width="720"></p>
 
-*Figure 1. DSD-8 running `sim/timing_demo.asm`, one frame per clock cycle. Highlighted blocks are the ones working in that cycle, and the strip at the bottom shows every cycle so far (red outline = an instruction finished). Generated from the RTL simulation by `scripts/make_figures.py`.* (see Figure 2)
+*Figure 1. DSD-8 running `sim/timing_demo.asm`, one frame per clock cycle. Highlighted blocks are the ones working in that cycle, and the strip at the bottom shows every cycle so far (red outline = an instruction finished). Generated from the RTL simulation by `scripts/make_figures.py`.*
 
 [![Baseline DSD-8 and the accelerator add-on](doc/images/baseline_addon.png)](doc/images/baseline_addon.png)
 
@@ -73,7 +389,7 @@ The complete system on one sheet, with:
 - the I/O bus **U3**;
 - the accelerator **U4**.
 
-The CPU's I/O bus (`io_port`, `io_wdata`, `io_rd`, `io_wr`) runs across the sheet through U3 into U4. The responses wire back to the CPU. (see Figure 3)
+The CPU's I/O bus (`io_port`, `io_wdata`, `io_rd`, `io_wr`) runs across the sheet through U3 into U4. The responses wire back to the CPU.
 
 [![DSD-8 system schematic](doc/images/system_schematic.png)](doc/schematics/DSD8_System_Schematic_A2.pdf)
 
@@ -253,7 +569,7 @@ The add-on: port decode and lock, the three-stage MAC pipeline with zero-skip, r
 4. **ALU and CMP:** operand routing and flag timing (the D3 bypass was added here).
 5. **LD and ST:** data-memory addressing.
 6. **IN and OUT:** the handshake, first with zero-wait ports, then with SLOW_ECHO's random stalls.
-7. **Whole programs:** the specification samples, then our directed suite. (see Figure 4)
+7. **Whole programs:** the specification samples, then our directed suite.
 
 ![Verification flow used at every integration step](doc/images/verification_flow.png)
 
@@ -288,7 +604,7 @@ Yosys also synthesises the RTL to generic cells, which separates the baseline fr
 | --- | --: | --: |
 | `dsd8_cpu` (baseline core, including the 256 x 8 data RAM) | 7,551 | 2,415 (2,048 are the data RAM) |
 | `io_bus` without the accelerator (`NN_ENABLE = 0`) | 104 | 24 |
-| `nn_accel` (add-on) | 1,979 | 98 | (see Figure 5)
+| `nn_accel` (add-on) | 1,979 | 98 |
 
 [![Gate-level ALU, sheet 4 of 8](doc/images/gate_level_alu.png)](doc/schematics/DSD8_Gate_Level_Schematics.pdf)
 
@@ -314,13 +630,36 @@ Reproducible script `gds/dsd8/yosys/synth_dsd8.ys`. Artifacts (also verified `ma
 - **Output gate-level netlist** `dsd8_top_synth.v`. 
 - Synthesis counts shown in `synth_stat.txt`. 
 
-**MAC synthesis diagram.** The `nn_mac_pipe` synthesized logic diagram (rendered by Yosys `show` + Graphviz from `proc; opt`) shows stage-1 registers → `$mul` → `prod_s2` → `$add`/`acc_r`, `v1/v2/v3`, `a_s1/w_s1`, `prod_s2`, `acc_r`, `clr`, `start`, `a`,`w`, `zero`. (see Figure 6)
+**MAC synthesis diagram.** The `nn_mac_pipe` synthesized logic diagram (rendered by Yosys `show` + Graphviz from `proc; opt`) shows stage-1 registers → `$mul` → `prod_s2` → `$add`/`acc_r`, `v1/v2/v3`, `a_s1/w_s1`, `prod_s2`, `acc_r`, `clr`, `start`, `a`,`w`, `zero`.
 
 ![Yosys-synthesized `nn_mac_pipe` logic diagram](doc/images/yosys_nn_mac_pipe.png)
 
 *Figure 6. Yosys-synthesized `nn_mac_pipe` logic diagram.*
 
-**GDS-II** `dsd8_top` then uses Nix + LibreLane + sky130A `scripts/run_gds.sh`; final `gds/dsd8/final_gds/dsd8_top.gds`, `metrics.json`; DRC/LVS/antenna PASSED. Full GDS-II stage-by-stage commands in `GDS-II_GUIDE.md`. The GDS-II run (2 December) was made before the review fixes R1-R11 were applied to the RTL, so it must be re-run with `scripts/run_gds.sh` to reflect the current design. 
+### GDS-II layout (SkyWater 130 nm)
+
+The whole board top, `dsd8_top` (CPU, I/O bus, accelerator and board peripherals), was taken through a complete open-source ASIC flow: LibreLane with the SkyWater 130 nm PDK (`scripts/run_gds.sh`, configuration in `gds/dsd8/config.json`, stage-by-stage commands in `GDS-II_GUIDE.md`). The result is the chip layout `gds/dsd8/final_gds/dsd8_top.gds`, with its sign-off numbers in `metrics.json`.
+
+[![DSD-8 chip layout on SkyWater 130 nm](doc/images/gds_chip.png)](doc/images/gds_chip.png)
+
+*Figure 7. The DSD-8 chip layout on SkyWater 130 nm, metal layers 1 to 5, drawn from `dsd8_top.gds`. The yellow vertical and white horizontal stripes are the metal-4 and metal-5 power grid; the fine wiring between them connects the standard cells.*
+
+[![30 x 30 um zoom into the layout](doc/images/gds_detail.png)](doc/images/gds_detail.png)
+
+*Figure 8. A 30 x 30 µm zoom at the centre of the die: rows of standard cells (green diffusion, red polysilicon gates, purple local interconnect) wired together in metal 1 and metal 2.*
+
+| Result | Value |
+| --- | --- |
+| Die size | 562 x 573 µm (0.32 mm²) |
+| Standard cells | 14,637 logic cells (62,944 instances including fill, tap and decap cells); 44% core utilisation |
+| Clock target | 20 ns (50 MHz) |
+| Timing, typical corner (25 °C, 1.8 V) | +8.1 ns setup slack, no violations |
+| Timing, slow corner (100 °C, 1.6 V) | -3.4 ns worst setup slack: 40 paths miss 50 MHz in this corner |
+| Power, typical corner | 11.9 mW |
+| Routing | about 403 mm of wire and 71,267 vias |
+| Physical checks | 0 DRC errors (Magic and KLayout), 0 LVS errors, 0 antenna violations |
+
+The images are drawn straight from the GDS file by `python gds/render_gds.py`, which needs only NumPy and Pillow. The GDS-II run (2 December) was made before the review fixes R1-R11 were applied to the RTL, so it must be re-run with `scripts/run_gds.sh` to reflect the current design. 
 
 ---
 
@@ -337,9 +676,9 @@ The specification assigns the eleven frozen modules to three owners, so the team
 
 <table align="center">
 <tr>
-<td align="center"><img src="doc/team/areeb.jpg" width="160" alt="Areeb Ur Rehman Memon"><br><b>Areeb Ur Rehman Memon</b><br>A - Fetch and top level</td>
+<td align="center"><img src="doc/team/areeb.jpeg" width="160" alt="Areeb Ur Rehman Memon"><br><b>Areeb Ur Rehman Memon</b><br>A - Fetch and top level</td>
 <td align="center"><img src="doc/team/hamadullah.jpg" width="160" alt="Hamadullah Bijarani"><br><b>Hamadullah Bijarani</b><br>B - Datapath and accelerator</td>
-<td align="center"><img src="doc/team/sarang.jpg" width="160" alt="Sarang Haider Khoso"><br><b>Sarang Haider Khoso</b><br>C - Memory, I/O and control</td>
+<td align="center"><img src="doc/team/sarang.jpeg" width="160" alt="Sarang Haider Khoso"><br><b>Sarang Haider Khoso</b><br>C - Memory, I/O and control</td>
 </tr>
 </table>
 
@@ -437,11 +776,11 @@ The architecture is frozen by the specification and is identical for every team.
 | Reset (R6, R7) | synchronous, active-low `rst_n` clears PC, registers, flags and data memory |
 | Halt (R8, R9) | HLT stops the PC and holds `halted` until reset |
 | Structure (R12, R13, R22, R23) | eleven named modules with frozen ports; one trace line per retired instruction |
-| Verification (R24, R25) | unit TB for every module; >= 10,000 random ALU vectors with corner coverage | (see Figure 7)
+| Verification (R24, R25) | unit TB for every module; >= 10,000 random ALU vectors with corner coverage |
 
 <p align="center"><img src="doc/images/instruction_formats.png" alt="Instruction formats" width="700"></p>
 
-*Figure 7. Instruction formats.*
+*Figure 9. Instruction formats.*
 
 **Notation used in the formats and tables**
 
@@ -504,11 +843,11 @@ The architecture is frozen by the specification and is identical for every team.
 
 ## 7. Introduction to Our Additional Part: the NN Accelerator
 
-Neural-network inference is dominated by multiply-accumulate operations, and DSD-8 has no multiply instruction: even the specification's 13 x 7 example retires 51 instructions. Our additional part is a hardware MAC engine on the existing I/O bus, reached with ordinary OUT/IN instructions, with **no change to the instruction set**. (see Figure 8)
+Neural-network inference is dominated by multiply-accumulate operations, and DSD-8 has no multiply instruction: even the specification's 13 x 7 example retires 51 instructions. Our additional part is a hardware MAC engine on the existing I/O bus, reached with ordinary OUT/IN instructions, with **no change to the instruction set**.
 
 <p align="center"><img src="doc/images/nn_accelerator.png" alt="NN accelerator datapath" width="800"></p>
 
-*Figure 8. NN accelerator datapath.*
+*Figure 10. NN accelerator datapath.*
 
 **Hardware** (`rtl/nn_accel.v`, `nn_mac_pipe.v`, `nn_act.v`, `nn_lut_rom.v`):
 
@@ -602,15 +941,15 @@ So the Iris network fits entirely in DSD-8's own memories, and the CNN only fits
 - the critical path stays short (no memory access and ALU operation in the same cycle);
 - `retire` is asserted in exactly one state per instruction.
 
-Instructions that need no memory or I/O skip states. (see Figure 9)
+Instructions that need no memory or I/O skip states.
 
 ![DSD-8 block diagram](doc/images/block_diagram.png)
 
-*Figure 9. DSD-8 block diagram.* (see Figure 10)
+*Figure 11. DSD-8 block diagram.*
 
 ![Control-unit state machine; red transitions assert retire](doc/images/control_fsm.png)
 
-*Figure 10. Control-unit state machine; red transitions assert retire.*
+*Figure 12. Control-unit state machine; red transitions assert retire.*
 
 **Control-signal table** (F FETCH, D DECODE, E EXECUTE, M MEM_IO, WB WRITEBACK; `*` repeats while `io_ready = 0`):
 
@@ -653,11 +992,11 @@ Instructions that need no memory or I/O skip states. (see Figure 9)
 | --- | --- |
 | switches | `0x00` |
 | buttons | `0x01` |
-| UART | `0x21` | (see Figure 11)
+| UART | `0x21` |
 
 ![The ways input reaches DSD-8](doc/images/input_paths.png)
 
-*Figure 11. The ways input reaches DSD-8.*
+*Figure 13. The ways input reaches DSD-8.*
 
 ---
 
@@ -685,11 +1024,11 @@ The waveforms below are plotted from a cycle-by-cycle dump of the RTL running th
 
 All six diagrams and the animation at the top of this page are drawn by [`scripts/make_figures.py`](scripts/make_figures.py) from a VCD of the RTL (`sim/tb_timing.v` running [`sim/timing_demo.asm`](sim/timing_demo.asm)). Run `make figures` to redraw them.
 
-**The whole program, clock by clock.** 13 instructions in 61 cycles: every instruction starts with F and ends where `retire` is high. (see Figure 12)
+**The whole program, clock by clock.** 13 instructions in 61 cycles: every instruction starts with F and ends where `retire` is high.
 
 ![Whole timing_demo program](doc/images/wave_overview.png)
 
-*Figure 12. The whole `timing_demo` program, one box per clock cycle.*
+*Figure 14. The whole `timing_demo` program, one box per clock cycle.*
 
 | Cycle(s) | Instruction | States | Cycles |
 | --- | --- | --- | :-: |
@@ -716,17 +1055,17 @@ python3 scripts/make_figures.py                              # writes build/figu
 gtkwave build/figures/timing.vcd sim/dsd8_timing.gtkw        # processor view
 python3 scripts/run_waveform.py                              # writes build/waveform/dsd8_wave.vcd
 gtkwave build/waveform/dsd8_wave.vcd sim/dsd8_wave.gtkw      # accelerator view
-``` (see Figure 13)
+```
 
 [![GTKWave, timing demo](doc/images/gtkwave_timing.png)](doc/images/gtkwave_timing.png)
 
-*Figure 13. GTKWave showing the timing demo (`state`: 0 FETCH, 1 DECODE, 2 EXECUTE, 3 MEM_IO, 4 WRITEBACK, 5 HALTED). Screenshot of GTKWave on our machine (Icarus Verilog for Windows bundle).* (see Figure 14)
+*Figure 15. GTKWave showing the timing demo (`state`: 0 FETCH, 1 DECODE, 2 EXECUTE, 3 MEM_IO, 4 WRITEBACK, 5 HALTED). Screenshot of GTKWave on our machine (Icarus Verilog for Windows bundle).*
 
 [![GTKWave, accelerator demo](doc/images/gtkwave_nn.png)](doc/images/gtkwave_nn.png)
 
-*Figure 14. GTKWave showing the accelerator computing 3 x 4.*
+*Figure 16. GTKWave showing the accelerator computing 3 x 4.*
 
-Reading Figure 14:
+Reading Figure 16:
 
 1. `OUT 0x5F` with `0xA5` sets `unlocked`.
 2. `OUT 0x50` loads `a = 03`.
@@ -735,53 +1074,53 @@ Reading Figure 14:
 5. The following `IN R3, 0x53` is held in MEM_IO with `io_ready` low until `busy` falls. This is the `io_ready` handshake protecting the read from the pipeline.
 6. `OUT 0x02` puts `0C` on the LEDs.
 
-### LDI, ADD and CMP (see Figure 15)
+### LDI, ADD and CMP
 
 ![LDI, ADD and CMP](doc/images/wave_alu.png)
 
-*Figure 15. LDI, ADD and CMP.*
+*Figure 17. LDI, ADD and CMP.*
 
 - **FETCH:** loads the IR and increments the PC.
 - **LDI:** writes `imm8` in WRITEBACK.
 - **ADD:** the result `0A` is stable from DECODE; flags are written in EXECUTE and the register in WRITEBACK.
 - **CMP:** takes 3 cycles. It writes only the flags and retires in EXECUTE. The trace takes the flags from the ALU (D3).
 
-### Conditional branches (see Figure 16)
+### Conditional branches
 
 ![BEQ taken, BNE not taken](doc/images/wave_branch.png)
 
-*Figure 16. BEQ taken, BNE not taken.*
+*Figure 18. BEQ taken, BNE not taken.*
 
 - **BEQ:** Z = 1, so `pc_load` fires and the PC jumps from `005` to `006`.
 - **BNE:** not taken, so `pc_en` stays low.
 
 Branches never change the flags.
 
-### Data memory: ST then LD (see Figure 17)
+### Data memory: ST then LD
 
 ![ST and LD](doc/images/wave_mem.png)
 
-*Figure 17. ST and LD.*
+*Figure 19. ST and LD.*
 
 - **ST:** port 2 is switched to rd for the store data; `mem_we` pulses in MEM_IO, where ST retires.
 - **LD:** takes 5 cycles; the read data is selected in WRITEBACK.
 
-### I/O with a slow peripheral (see Figure 18)
+### I/O with a slow peripheral
 
 ![OUT and IN with io_ready stalls](doc/images/wave_io.png)
 
-*Figure 18. OUT and IN with io_ready stalls.*
+*Figure 20. OUT and IN with io_ready stalls.*
 
 - **OUT:** holds `io_wr`, the port and the data while SLOW_ECHO keeps `io_ready` low. Nothing commits until ready.
 - **IN:** writes R6 in the ready cycle itself.
 
 Here OUT waited 6 extra cycles and IN waited 8.
 
-### JMP and HLT (see Figure 19)
+### JMP and HLT
 
 ![JMP and HLT](doc/images/wave_jmp.png)
 
-*Figure 19. JMP and HLT.*
+*Figure 21. JMP and HLT.*
 
 - **JMP:** loads `addr9` in EXECUTE.
 - **HLT:** retires in DECODE and reloads its own address, so the PC holds `00E` with `halted` high.
@@ -936,11 +1275,11 @@ Across **2,000 programs** (seed 1, 257,330 retired instructions), our RTL matche
 
 ---
 
-## 14. Performance Analysis: CPI, Bottlenecks and Improvements (see Figure 20)
+## 14. Performance Analysis: CPI, Bottlenecks and Improvements
 
 <p align="center"><img src="doc/images/cpi_class.png" alt="CPI by instruction class" width="650"></p>
 
-*Figure 20. CPI by instruction class.*
+*Figure 22. CPI by instruction class.*
 
 | Class | Cycles |
 | --- | :-: |
@@ -952,11 +1291,11 @@ Across **2,000 programs** (seed 1, 257,330 retired instructions), our RTL matche
 A program's CPI is the mix-weighted mean of these. Measured from reset release to halt:
 
 - **3.00 to 4.14** without slow I/O: control-heavy code sits at the low end, memory-heavy code at the high end;
-- **7.54** with SLOW_ECHO, where each transfer waited up to 7 cycles. (see Figure 21)
+- **7.54** with SLOW_ECHO, where each transfer waited up to 7 cycles.
 
 <p align="center"><img src="doc/images/cpi_programs.png" alt="Measured CPI per program" width="650"></p>
 
-*Figure 21. Measured CPI per program.*
+*Figure 23. Measured CPI per program.*
 
 ### Bottlenecks
 
@@ -979,7 +1318,7 @@ These gains are estimated from measured cycle counts; they have not been re-simu
 | Accelerator: auto-increment weight port, interleaved reads | about half the MAC bus traffic; up to 4 cycles saved per result |
 
 > [!NOTE]
-> The RTL synthesises with a generic Yosys flow but has not been placed and routed for a specific FPGA, so no clock frequency, area or power is reported. Data memory uses flip-flops, because a combinational read cannot map to block RAM.
+> The only physical numbers come from the SkyWater 130 nm ASIC layout in [Section 2](#gds-ii-layout-skywater-130-nm): a 0.32 mm² die that meets a 50 MHz clock in the typical corner and draws about 11.9 mW. That run predates the review fixes, and the design has not been placed and routed for an FPGA. Data memory uses flip-flops, because a combinational read cannot map to block RAM.
 
 ---
 
@@ -1037,11 +1376,11 @@ Everything in this section runs **on top of** the microprocessor described above
 switches=0x05 buttons=0x00 -> LEDs=0x05 (00000101) 7-seg="05"
 switches=0x12 buttons=0x01 -> LEDs=0x13 (00010011) 7-seg="13"
 switches=0xa5 buttons=0x00 -> LEDs=0xa5 (10100101) 7-seg="A5"
-``` (see Figure 22)
+```
 
 ![A switch change travelling through the processor](doc/images/wave_input.png)
 
-*Figure 22. A switch change travelling through the processor.*
+*Figure 24. A switch change travelling through the processor.*
 
 The switches change from `00` to `05` while the program is looping. The next `IN R1, 0x00` reads them in its MEM_IO cycle (`io_rd` and `io_ready` high, `rf_we` writes R1), `ADD` combines them with the buttons, and `OUT 0x02` changes the LEDs to `05` in its MEM_IO cycle. No part of the processor is told that the switches changed: the program simply reads them again on every pass of the loop.
 
@@ -1054,11 +1393,11 @@ An 11-instruction program unlocks the accelerator, computes 3 x 4 and writes `0x
 | Workload | Network | Accuracy (int8) | Runs | Result |
 | --- | --- | --- | --- | --- |
 | Iris | 4-6-3 MLP | 22 / 23 (95.65%) | 230 | all traces match; **22.7x** faster than shift-and-add software (40.0x vs repeated addition) |
-| MNIST digits 0-3 | 3x3 conv x4, max-pool, FC 36x4 | 62 / 64 (96.9%) | 256 | all traces match; **14.3x** faster than shift-and-add software (21.8x vs repeated addition) | (see Figure 23)
+| MNIST digits 0-3 | 3x3 conv x4, max-pool, FC 36x4 | 62 / 64 (96.9%) | 256 | all traces match; **14.3x** faster than shift-and-add software (21.8x vs repeated addition) |
 
 ![Accelerator speedup](doc/images/speedup.png)
 
-*Figure 23. Accelerator speedup (mean timed cycles, log scale). The labels give the factor against b0; against the shift-and-add baseline b1 the best variants are **22.7x** (Iris a4) and **14.3x** (CNN a2).*
+*Figure 25. Accelerator speedup (mean timed cycles, log scale). The labels give the factor against b0; against the shift-and-add baseline b1 the best variants are **22.7x** (Iris a4) and **14.3x** (CNN a2).*
 
 <details>
 <summary>Iris MLP cycle counts per variant</summary>
